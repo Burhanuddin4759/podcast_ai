@@ -11,6 +11,11 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		F49094F3F5AB4365B9361D6C /* Satoshi-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3A4F89BE86E54D3197DBA72F /* Satoshi-Black.otf */; };
+		B41484A9B742412DBD304B06 /* Satoshi-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9CB9744B5D45436CA54BECD3 /* Satoshi-Bold.otf */; };
+		8B957F870431440CBA1BE5A5 /* Satoshi-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = E893F55CCE7F4298B76218BE /* Satoshi-Light.otf */; };
+		A1DB7DAD69A4429D97048DAB /* Satoshi-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1CE64FCF43A4E6D89535AE8 /* Satoshi-Medium.otf */; };
+		6A6FF3CAAD6D43D9A2772F65 /* Satoshi-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 718E8661F81943ADBC58EB92 /* Satoshi-Regular.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +29,11 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = podcast_ai/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = podcast_ai/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		3A4F89BE86E54D3197DBA72F /* Satoshi-Black.otf */ = {isa = PBXFileReference; name = "Satoshi-Black.otf"; path = "../src/assets/fonts/Satoshi-Black.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9CB9744B5D45436CA54BECD3 /* Satoshi-Bold.otf */ = {isa = PBXFileReference; name = "Satoshi-Bold.otf"; path = "../src/assets/fonts/Satoshi-Bold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E893F55CCE7F4298B76218BE /* Satoshi-Light.otf */ = {isa = PBXFileReference; name = "Satoshi-Light.otf"; path = "../src/assets/fonts/Satoshi-Light.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A1CE64FCF43A4E6D89535AE8 /* Satoshi-Medium.otf */ = {isa = PBXFileReference; name = "Satoshi-Medium.otf"; path = "../src/assets/fonts/Satoshi-Medium.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		718E8661F81943ADBC58EB92 /* Satoshi-Regular.otf */ = {isa = PBXFileReference; name = "Satoshi-Regular.otf"; path = "../src/assets/fonts/Satoshi-Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +84,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				3C7AACAFA2D64556B7A158F7 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -96,6 +107,19 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		3C7AACAFA2D64556B7A158F7 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				3A4F89BE86E54D3197DBA72F /* Satoshi-Black.otf */,
+				9CB9744B5D45436CA54BECD3 /* Satoshi-Bold.otf */,
+				E893F55CCE7F4298B76218BE /* Satoshi-Light.otf */,
+				A1CE64FCF43A4E6D89535AE8 /* Satoshi-Medium.otf */,
+				718E8661F81943ADBC58EB92 /* Satoshi-Regular.otf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -159,6 +183,11 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				F49094F3F5AB4365B9361D6C /* Satoshi-Black.otf in Resources */,
+				B41484A9B742412DBD304B06 /* Satoshi-Bold.otf in Resources */,
+				8B957F870431440CBA1BE5A5 /* Satoshi-Light.otf in Resources */,
+				A1DB7DAD69A4429D97048DAB /* Satoshi-Medium.otf in Resources */,
+				6A6FF3CAAD6D43D9A2772F65 /* Satoshi-Regular.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
