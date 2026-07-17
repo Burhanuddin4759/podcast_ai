@@ -10,7 +10,7 @@ const AppStack = () => {
         ...DefaultTheme,
         colors: {
             ...DefaultTheme.colors,
-            background: 'rgb(140, 201, 125)',
+            background: '#000',
             primary: '#e695a4',
             text: '#FFFFFF',
             card: '#dbdede',

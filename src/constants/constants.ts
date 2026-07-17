@@ -1,6 +1,6 @@
-import { Platform } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 
-export const BOTTOM_TAB_HEIGHT = Platform.OS == 'ios' ? 90 : 70;
+export const BOTTOM_TAB_HEIGHT = RFValue(70);
 
 export const convertPodcast = (podcast: any) => {
     return {

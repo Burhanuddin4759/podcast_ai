@@ -1,6 +1,12 @@
 export enum SCREEN {
+    SPLASH = 'SplashScreen',
     SIGNIN = 'SigninScreen',
-    REGISTER = 'RegisterScreen'
+    REGISTER = 'RegisterScreen',
+
+    HOME = 'Home',
+    SEARCH = 'Search',
+    FAVORITE = 'Favorite',
+    TABS = 'BottomTabs'
 }
 
 
