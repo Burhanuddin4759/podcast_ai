@@ -3,15 +3,23 @@ import React, { FC, useEffect } from 'react'
 import Container from '../../components/global/Container'
 import Logo from '../../assets/icons/logo.png'
 import { screenWidth } from '../../constants/scaling'
-import { navigate } from '../../utils/NavigationUtils'
+import { navigate, resetAndNavigate } from '../../utils/NavigationUtils'
 import { SCREEN } from '../../constants/enums'
+import Storage from '../../store/storage'
 
 const SplashScreen: FC = () => {
 
   useEffect(() => {
-    setTimeout(() => {
-      navigate(SCREEN.SIGNIN)
-    }, 2000)
+    const timeoutId = setTimeout(() => {
+      const token = Storage.getItem('token')
+      if (!token) {
+        navigate(SCREEN.SIGNIN)
+      } else {
+        resetAndNavigate(SCREEN.TABS)
+      }
+    }, 2000);
+
+    return () => clearTimeout(timeoutId)
   }, [])
 
   return (

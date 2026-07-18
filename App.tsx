@@ -1,12 +1,15 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import AppStack from './src/navigation/AppStack'
-import { View } from 'react-native'
+import { ApolloProvider } from '@apollo/client/react'
+import { client } from './src/graphQL/client'
 
 const App = () => {
   return (
-    <SafeAreaProvider>
-      <AppStack />
-    </SafeAreaProvider>
+    <ApolloProvider client={client}>
+      <SafeAreaProvider>
+        <AppStack />
+      </SafeAreaProvider>
+    </ApolloProvider>
   )
 }
 

@@ -8,7 +8,9 @@ const Stack = createNativeStackNavigator()
 
 const AppNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{ headerShown: false, animation: 'fade' }}
+    >
       <Stack.Screen
         name={SCREEN.SPLASH}
         component={ui.SplashScreen}

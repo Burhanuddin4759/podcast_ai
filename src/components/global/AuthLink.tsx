@@ -33,7 +33,7 @@ export default AuthLink
 const styles = StyleSheet.create({
     txtContainer: {
         alignSelf: 'center',
-        gap: 8,
+        gap: 10,
         flexDirection: 'row',
         alignItems: 'center'
     }

@@ -42,7 +42,7 @@ const SigninScreen: FC = () => {
           holder='Email'
           value={email}
           onChangeText={setEmail}
-          keyboardType='default'
+          keyboardType='email-address'
         />
         <CustomInput
           holder='Password'
