@@ -7,9 +7,12 @@ import CustomText from '../../components/global/CustomText'
 import CustomInput from '../../components/global/CustomInput'
 import CustomButton from '../../components/global/CustomButton'
 import AuthLink from '../../components/global/AuthLink'
-import { navigate } from '../../utils/NavigationUtils'
+import { goBack, navigate } from '../../utils/NavigationUtils'
 import { SCREEN } from '../../constants/enums'
 import { RFPercentage, RFValue } from 'react-native-responsive-fontsize'
+import { useMutation } from '@apollo/client/react'
+import { REGISTER_MUTATION } from '../../graphQL/queries'
+import { RegisterUserData, RegisterUserVars } from '../../types/graphql'
 
 const RegisterScreen: FC = () => {
 
@@ -17,12 +20,23 @@ const RegisterScreen: FC = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  const handleRegister = () => {
+  const [register, { loading, error }] = useMutation<RegisterUserData, RegisterUserVars>(REGISTER_MUTATION)
+
+
+  const handleRegister = async () => {
     if (!name && !email && !password) {
       ToastAndroid.show('Please fill in all fields', ToastAndroid.SHORT)
       return;
     }
-    ToastAndroid.show('Registered Succesfully', ToastAndroid.SHORT)
+    try {
+      const { data } = await register({ variables: { name, email, password } })
+      if (data?.registerUser?.user) {
+        ToastAndroid.show('Registered Succesfully', ToastAndroid.LONG)
+        goBack()
+      }
+    } catch (err: any) {
+      ToastAndroid.show(err?.message, ToastAndroid.SHORT)
+    }
   }
 
   return (
@@ -49,7 +63,7 @@ const RegisterScreen: FC = () => {
           holder='Email'
           value={email}
           onChangeText={setEmail}
-          keyboardType='default'
+          keyboardType='email-address'
         />
         <CustomInput
           holder='Password'
@@ -58,9 +72,11 @@ const RegisterScreen: FC = () => {
           keyboardType='default'
           secureText={true}
         />
+
         <CustomButton
-          title='Register'
+          title={loading ? 'Registering..' : 'Register'}
           onPress={handleRegister}
+          disabled={loading}
         />
 
         <AuthLink

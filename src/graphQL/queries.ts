@@ -1,4 +1,5 @@
-import {gql} from '@apollo/client';
+import { gql, TypedDocumentNode } from '@apollo/client';
+import { Podcast } from '../types/graphql';
 
 export const LOGIN_MUTATION = gql`
   mutation AuthenticateUserWithPassword($email: String!, $password: String!) {
@@ -33,7 +34,20 @@ export const REGISTER_MUTATION = gql`
   }
 `;
 
-export const GET_PODCASTS = gql`
+interface GetPodcastsData {
+  podcasts: Podcast[];
+}
+
+interface GetPodcastsVars {
+  where: {
+    title?: {
+      contains?: string;
+    };
+  };
+  userId: string;
+}
+
+export const GET_PODCASTS:TypedDocumentNode<GetPodcastsData,GetPodcastsVars> = gql`
   query Podcast($where: PodcastWhereInput!, $userId: ID!) {
     podcasts(where: $where) {
       id
@@ -116,7 +130,16 @@ export const GET_USER_FAVOURITE = gql`
   }
 `;
 
-export const GET_TRENDING_AND_TOPPICKS = gql`
+interface TrendingAndTopPicksData {
+  trending: Podcast[];
+  topPicks: Podcast[];
+}
+
+interface TrendingAndTopPicksVars {
+  userId: string;
+}
+
+export const GET_TRENDING_AND_TOPPICKS:TypedDocumentNode<TrendingAndTopPicksData,TrendingAndTopPicksVars> = gql`
   query GetTrendingAndTopPicks($userId: ID!) {
     trending: podcasts(take: 5, skip: 3) {
       id
@@ -160,7 +183,14 @@ export const GET_TRENDING_AND_TOPPICKS = gql`
   }
 `;
 
-export const AI_PICK = gql`
+interface AIPickData {
+  getRecommendedPodcasts: Podcast[];
+}
+interface AIPickVars {
+  userId: string;
+}
+
+export const AI_PICK: TypedDocumentNode<AIPickData, AIPickVars> = gql`
   query GetRecommendedPodcasts($userId: ID!) {
     getRecommendedPodcasts(userId: $userId) {
       id

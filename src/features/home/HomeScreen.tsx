@@ -10,10 +10,21 @@ import AIPickup from '../../components/ui/home/AIPickup'
 import PodcastList from '../../components/ui/home/PodcastList'
 import { dummyPodcasts } from '../../data/dummy'
 import { BOTTOM_TAB_HEIGHT } from '../../constants/constants'
+import Storage from '../../store/storage'
+import { usePlayerStore } from '../../store/usePlayerStore'
+import { useQuery } from '@apollo/client/react'
+import { GET_TRENDING_AND_TOPPICKS } from '../../graphQL/queries'
 
 const HomeScreen: FC = () => {
 
-  const handleLogout = () => {
+  const { user } = usePlayerStore()
+
+  const { data, loading, error } = useQuery(GET_TRENDING_AND_TOPPICKS, {
+    variables: { userId: user?.id }
+  })
+
+  const handleLogout = async () => {
+    await Storage.clearAll()
     resetAndNavigate(SCREEN.SIGNIN)
   }
 
@@ -25,7 +36,7 @@ const HomeScreen: FC = () => {
       />
       <ScrollView
         style={{ flex: 1, zIndex: 2 }}
-        contentContainerStyle={{ paddingTop: RFPercentage(1), paddingBottom: BOTTOM_TAB_HEIGHT, gap: 10 }}
+        contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
 
@@ -33,17 +44,22 @@ const HomeScreen: FC = () => {
 
         <PodcastList
           title={'Top Picks'}
-          data={dummyPodcasts}
+          data={data?.topPicks || dummyPodcasts}
         />
 
         <PodcastList
           title={'Trending'}
-          data={dummyPodcasts.slice().reverse()}
+          data={data?.trending || dummyPodcasts.slice().reverse()}
         />
 
         <PodcastList
           title={'Recommended'}
-          data={dummyPodcasts}
+          data={data?.topPicks.slice().reverse() || dummyPodcasts}
+        />
+
+        <PodcastList
+          title={'Reverse Trending'}
+          data={data?.trending.slice().reverse() || dummyPodcasts}
         />
 
       </ScrollView>
@@ -65,6 +81,11 @@ const HomeScreen: FC = () => {
 export default HomeScreen
 
 const styles = StyleSheet.create({
+  contentContainer: {
+    paddingTop: RFPercentage(1),
+    paddingBottom: BOTTOM_TAB_HEIGHT,
+    gap: 15
+  },
   lottie: {
     position: 'absolute',
     top: 0,

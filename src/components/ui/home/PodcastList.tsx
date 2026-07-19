@@ -3,15 +3,12 @@ import React, { FC, useCallback } from 'react'
 import PodcastListItem from './PodcastListItem';
 import CustomText from '../../global/CustomText';
 import { RFPercentage, RFValue } from 'react-native-responsive-fontsize';
-
-interface PodcastItem {
-    id: string;
-    imageUrl: string;
-}
+import { Fonts } from '../../../constants/enums';
+import { Podcast } from '../../../types/graphql';
 
 interface PodcastListProps {
     title: string;
-    data: PodcastItem[];
+    data: any[];
 }
 
 const ITEM_WIDTH = RFValue(120)
@@ -22,7 +19,7 @@ const PodcastList: FC<PodcastListProps> = ({
     title,
 }) => {
 
-    const renderItem = useCallback(({ item }: { item: PodcastItem }) => (
+    const renderItem = useCallback(({ item }: { item: Podcast }) => (
         <PodcastListItem item={item} />
     ), [])
 
@@ -52,6 +49,14 @@ const PodcastList: FC<PodcastListProps> = ({
                 initialNumToRender={6}
                 maxToRenderPerBatch={6}
                 windowSize={3}
+                ListEmptyComponent={
+                    <View style={styles.emptyContainer}>
+                        <CustomText
+                        text='There are no data!'
+                        fontFamily={Fonts.Medium}
+                        />
+                    </View>
+                }
             />
         </View>
 
@@ -69,5 +74,11 @@ const styles = StyleSheet.create({
     title: {
         paddingLeft: RFPercentage(2),
         marginBottom: RFPercentage(1)
+    },
+    emptyContainer:{
+        height:RFValue(100),
+        justifyContent:'center',
+        alignItems:'center',
+        opacity:0.5
     }
 })

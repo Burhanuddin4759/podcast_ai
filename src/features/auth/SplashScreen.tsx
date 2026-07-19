@@ -10,10 +10,10 @@ import Storage from '../../store/storage'
 const SplashScreen: FC = () => {
 
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      const token = Storage.getItem('token')
+    const timeoutId = setTimeout(async () => {
+      const token = await Storage.getItem('token')
       if (!token) {
-        navigate(SCREEN.SIGNIN)
+        resetAndNavigate(SCREEN.SIGNIN)
       } else {
         resetAndNavigate(SCREEN.TABS)
       }

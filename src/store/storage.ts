@@ -19,6 +19,10 @@ const Storage = {
     removeItem: (key: string) => {
         storage.remove(key);
         return Promise.resolve();
+    },
+    clearAll: () => {
+        storage.clearAll();
+        return Promise.resolve();
     }
 }
 

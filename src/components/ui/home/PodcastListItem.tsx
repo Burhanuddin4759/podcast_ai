@@ -2,27 +2,39 @@ import { Image, StyleSheet } from 'react-native'
 import React, { FC, memo } from 'react'
 import { RFValue } from 'react-native-responsive-fontsize'
 import ScalePress from '../../global/ScalePress'
+import { usePlayerStore } from '../../../store/usePlayerStore'
+import { Podcast } from '../../../types/graphql'
 
 const FALLBACK_IMAGE = 'https://plus.unsplash.com/premium_photo-1664195074951-fe91ec456eed?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cG9kY2FzdHxlbnwwfHwwfHx8MA%3D%3D'
 
-interface PodcastItem {
-    id: string;
-    imageUrl: string;
-}
-
 interface PodcastListItemProps {
-    item: PodcastItem
+    item: Podcast
 }
 
 const PodcastListItem: FC<PodcastListItemProps> = memo(({
     item
 }) => {
 
-    const imgUri = item?.imageUrl ? item?.imageUrl : FALLBACK_IMAGE
+    const currentPlayingPodcast = usePlayerStore(s => s.currentPlayingPodcast)
+    const user = usePlayerStore(s => s.user)
+    const setCurrentPlayingPodcast = usePlayerStore(s => s.setCurrentPlayingPodcast)
+    const resetPlayer = usePlayerStore(s => s.resetPlayer)
+
+    const imgUri = item?.artwork ? item?.artwork : FALLBACK_IMAGE
+
+
+    const togglePlayPodcast = (item: any) => {
+        if (currentPlayingPodcast?.id === item.id) {
+            resetPlayer()
+        } else {
+            resetPlayer()
+            setCurrentPlayingPodcast(item)
+        }
+    }
 
     return (
         <ScalePress
-            onPress={() => { }}
+            onPress={() => togglePlayPodcast(item)}
             style={styles.item}
         >
             <Image
