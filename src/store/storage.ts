@@ -21,6 +21,7 @@ const Storage = {
         return Promise.resolve();
     },
     clearAll: () => {
+        token_storage.clearAll();
         storage.clearAll();
         return Promise.resolve();
     }

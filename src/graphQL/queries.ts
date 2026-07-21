@@ -47,7 +47,7 @@ interface GetPodcastsVars {
   userId: string;
 }
 
-export const GET_PODCASTS:TypedDocumentNode<GetPodcastsData,GetPodcastsVars> = gql`
+export const GET_PODCASTS: TypedDocumentNode<GetPodcastsData, GetPodcastsVars> = gql`
   query Podcast($where: PodcastWhereInput!, $userId: ID!) {
     podcasts(where: $where) {
       id
@@ -102,7 +102,20 @@ export const UNMARK_FAVOURITE = gql`
   }
 `;
 
-export const GET_USER_FAVOURITE = gql`
+interface GetUserFavouriteData {
+  user: {
+    id: string;
+    name: string;
+    favoritePodcasts: Podcast[];
+  } | null;
+}
+
+interface GetUserFavouriteVars {
+  userId: string;
+}
+
+
+export const GET_USER_FAVOURITE: TypedDocumentNode<GetUserFavouriteData, GetUserFavouriteVars> = gql`
   query GetUserFavoritePodcasts($userId: ID!) {
     user(where: {id: $userId}) {
       id
@@ -139,7 +152,7 @@ interface TrendingAndTopPicksVars {
   userId: string;
 }
 
-export const GET_TRENDING_AND_TOPPICKS:TypedDocumentNode<TrendingAndTopPicksData,TrendingAndTopPicksVars> = gql`
+export const GET_TRENDING_AND_TOPPICKS: TypedDocumentNode<TrendingAndTopPicksData, TrendingAndTopPicksVars> = gql`
   query GetTrendingAndTopPicks($userId: ID!) {
     trending: podcasts(take: 5, skip: 3) {
       id

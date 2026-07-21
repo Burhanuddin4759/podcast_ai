@@ -12,6 +12,7 @@ import { GET_PODCASTS } from '../../graphQL/queries'
 import CustomText from '../../components/global/CustomText'
 import PodcastItem from '../../components/ui/search/PodcastItem'
 import { Podcast } from '../../types/graphql'
+import { debounce } from 'lodash';
 
 const SearchScreen: FC = () => {
   const [searchQuery, setSearchQuery] = useState('')
@@ -30,16 +31,19 @@ const SearchScreen: FC = () => {
     skip: !user?.id
   })
 
+  const debouncedRefetch = useCallback(
+    debounce((text: string) => {
+        refetch({
+            where: { title: { contains: text } },
+            userId: user?.id,
+        });
+    }, 400),
+    [refetch, user?.id]
+);
+
   const handleSearch = (text: string) => {
     setSearchQuery(text);
-    refetch({
-      where: {
-        title: {
-          contains: text
-        }
-      },
-      userId: user?.id
-    })
+    debouncedRefetch(text)
   }
 
   const renderItem = useCallback(({ item }: { item: Podcast }) => (
@@ -62,6 +66,7 @@ const SearchScreen: FC = () => {
           style={{ flex: 1, zIndex: 2 }}
           contentContainerStyle={styles.contentContainer}
           showsVerticalScrollIndicator={false}
+        // scrollEnabled={false}
         >
           <View style={styles.inputView}>
             <SearchIcon color={'#fff'} height={22} width={22} />
@@ -89,6 +94,7 @@ const SearchScreen: FC = () => {
                 <FlatList
                   data={data?.podcasts || []}
                   renderItem={renderItem}
+                  scrollEnabled={false}
                   showsVerticalScrollIndicator={false}
                   keyExtractor={item => item.id}
                   contentContainerStyle={styles.listContent}
@@ -140,6 +146,7 @@ const styles = StyleSheet.create({
     opacity: 0.5
   },
   listContent: {
-
+    paddingHorizontal: RFPercentage(1),
+    gap: RFPercentage(1)
   },
 })

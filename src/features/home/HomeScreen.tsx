@@ -14,6 +14,7 @@ import Storage from '../../store/storage'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { useQuery } from '@apollo/client/react'
 import { GET_TRENDING_AND_TOPPICKS } from '../../graphQL/queries'
+import { useFavoriteStore } from '../../store/useFavoriteStore'
 
 const HomeScreen: FC = () => {
 
@@ -25,6 +26,12 @@ const HomeScreen: FC = () => {
 
   const handleLogout = async () => {
     await Storage.clearAll()
+    await Storage.clearAll();
+    
+    // Optional: Reset Zustand stores explicitly
+    usePlayerStore.getState().resetPlayer();
+    usePlayerStore.setState({ user: null });
+    useFavoriteStore.setState({ favoritePodcasts: [] });
     resetAndNavigate(SCREEN.SIGNIN)
   }
 
